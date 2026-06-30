@@ -734,8 +734,10 @@
 		<Expand Name="CookAdditionalRequirements"/>
 
 		<Property Name="PlatformEditorNodeName" Value="" If="$(SkipEditorBuild)" />
-		<!-- Separate agent for cooking / staging, so the cook can happen in parallel with the client compile -->
-		<Agent Name="Package $(PlatformAgentName)" Type="$(PackageAgentType)">
+		<!-- BEGIN -->
+		<!-- Dedicated agent for cooking -->
+		<Agent Name="Cook $(PlatformAgentName)" Type="$(PackageAgentType)">
+		<!-- END -->
 
 			<!-- Cook -->
 			<Node Name="$(PlatformCookNodeName)" Requires="$(PlatformEditorNodeName);$(PlatformCookAdditionalRequirements)" Produces="#$(PlatformCookNodeName) Complete;#$(PlatformCookNodeName) CookShaderSymbols" RunEarly="true">
@@ -766,6 +768,9 @@
 					<Cook Project="$(TargetProject)" Platform="$(ServerPlatformCook)" TagOutput="false" Arguments="$(CookArgs) $(ExtraCookArguments)"/>
 				</Do>
 			</Node>
+		</Agent>
+
+		<Agent Name="Package $(PlatformAgentName)" Type="$(PackageAgentType)">
 			
 			<!-- Stage -->
 			<Node Name="$(PlatformStageNodeName)" Requires="$(PlatformCompileNodeName);#$(PlatformCookNodeName) Complete">

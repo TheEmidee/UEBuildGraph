@@ -24,8 +24,8 @@
 	</Do>
 	<!-- BEGIN -->
 	<!-- Also check in the project folder -->
-	<Do If="Exists('$(ProjectDir)/$(SharedPropertiesFile)')">
-		<Include Script="$(ProjectDir)/$(SharedPropertiesFile)"/>
+	<Do If="Exists('$(ProjectPath)/$(SharedPropertiesFile)')">
+		<Include Script="$(ProjectPath)/$(SharedPropertiesFile)"/>
 	</Do>
 	<!-- Last, check if we have an absolute path -->
 	<Do If="Exists('$(SharedPropertiesFile)')">

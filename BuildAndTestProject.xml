@@ -941,7 +941,7 @@
 						<!-- BEGIN -->
 						<Property Name="ArchiveDirectory" Value="$(NetworkOutputDirectory)/" If="!$(AppendBuildInfoToNetworkOutputDirectory)"/>
 						<Property Name="NetworkArchiveDirectory" Value="$(ArchiveDirectory)/"/>
-						<Property Name="LocalArchiveDirectory" Value="$(ProjectDir)/Saved/LocalBuilds/"/>
+						<Property Name="LocalArchiveDirectory" Value="$(ProjectPath)/Saved/LocalBuilds/"/>
 						<Do If="$(ZipPackages)">
 							<Property Name="ArchiveDirectory" Value="$(LocalArchiveDirectory)" />
 							<Delete Files="$(LocalArchiveDirectory)/.../*.*" />
@@ -969,7 +969,7 @@
 						<!-- BEGIN -->
 						<Property Name="ServerArchiveDirectory" Value="$(NetworkOutputDirectory)/" If="!$(AppendBuildInfoToNetworkOutputDirectory)"/>
 						<Property Name="NetworkArchiveDirectory" Value="$(ServerArchiveDirectory)/"/>
-						<Property Name="LocalArchiveDirectory" Value="$(ProjectDir)/Saved/LocalBuilds/"/>
+						<Property Name="LocalArchiveDirectory" Value="$(ProjectPath)/Saved/LocalBuilds/"/>
 						<Do If="$(ZipPackages)">
 							<Property Name="ServerArchiveDirectory" Value="$(LocalArchiveDirectory)" />
 							<Delete Files="$(LocalArchiveDirectory)/.../*.*" />

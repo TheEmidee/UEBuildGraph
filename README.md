@@ -79,7 +79,7 @@ For example if you want to add data validation nodes before packaging the projec
 For this specific case, you first need to define a property `PostEditorTestsExtendFile` with the path to another buildgraph XML file which contains your validation tests:
 
 ```xml
-<Property Name="PostEditorTestsExtendFile" Value="$(ProjectDir)/Scripts/Build/Buildgraph/PostEditorTests.xml" />
+<Property Name="PostEditorTestsExtendFile" Value="$(ProjectPath)/Scripts/Build/Buildgraph/PostEditorTests.xml" />
 ```
 
 Then in `PostEditorTests.xml` you will need to add a node `<Extend Name="PostEditorPlatformStep">`, and inside that node add your validation nodes:
